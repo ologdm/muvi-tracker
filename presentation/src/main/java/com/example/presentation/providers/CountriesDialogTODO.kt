@@ -7,7 +7,7 @@ import com.example.presentation.databinding.DialogCountriesBinding
 import com.example.presentation.utils.viewBinding
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
-class CountriesDialog : BottomSheetDialogFragment(R.layout.dialog_countries) {
+class CountriesDialogTODO : BottomSheetDialogFragment(R.layout.dialog_countries) {
 
     val b by viewBinding (DialogCountriesBinding::bind)
 

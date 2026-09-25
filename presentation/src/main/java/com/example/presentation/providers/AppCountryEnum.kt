@@ -1,9 +1,7 @@
 package com.example.presentation.providers
 
-import kotlin.code
 
-
-enum class AppCountry(
+enum class AppCountryEnum(
     val code: String,
     val displayName: String,
 ) {
