@@ -51,7 +51,7 @@ import com.example.presentation.Navigator
 import com.example.presentation.databinding.DialogMyNotesBinding
 import com.example.presentation.databinding.FragmentDetailMovieBinding
 import com.example.presentation.person.adapters.CastAdapter
-import com.example.presentation.providers.CountriesDialog
+import com.example.presentation.providers.countries_todo.CountriesDialogTODO
 import com.example.presentation.utils.statesFlowDetail
 import com.example.presentation.utils.twoStatesFlow
 import com.example.presentation.utils.viewBinding
@@ -179,6 +179,17 @@ class DetailMovieFragment : Fragment(R.layout.fragment_detail_movie) {
             viewModel.toggleLikedMovie(currentMovieIds.trakt)
         }
 
+        // TODO: TEST ALL COUNNTRIES
+        b.title.setOnClickListener {
+//            parentFragmentManager
+//                .beginTransaction()
+//                .add(R.id.mainLayoutToDisplayDetail, AllCountriesProvidersFragmentCompose())
+//                .addToBackStack(null)
+//                .commit()
+
+            navigator.startAllCountriesFragmentCompose()
+        }
+
     }
 
     private fun loadDetailMovieSetup() {
@@ -228,7 +239,7 @@ class DetailMovieFragment : Fragment(R.layout.fragment_detail_movie) {
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
 
         viewModel.loadCast(currentMovieIds.trakt)
-        // TODO 1.1.3 OK
+        // 1.1.3 OK
         viewModel.castState.observe(viewLifecycleOwner) { listStateContainer ->
 
             listStateContainer.twoStatesFlow(
@@ -707,7 +718,7 @@ class DetailMovieFragment : Fragment(R.layout.fragment_detail_movie) {
 
         b.providersCountry.setOnClickListener {
             // 1. open country list on dialog
-            parentFragmentManager.beginTransaction().show(CountriesDialog())
+            parentFragmentManager.beginTransaction().show(CountriesDialogTODO())
             // 2. dialog send new value to detailMovieViewModel
 
 
