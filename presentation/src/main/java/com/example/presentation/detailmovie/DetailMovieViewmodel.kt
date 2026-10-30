@@ -11,7 +11,7 @@ import com.example.domain.model.base.MovieBase
 import com.example.domain.repo.DetailMovieRepository
 import com.example.domain.repo.PrefsMovieRepository
 import com.example.domain.IoResponse
-import com.example.presentation.providers.AppCountry
+import com.example.presentation.providers.countries_todo.AppCountryEnum
 import com.example.presentation.utils.ListStateContainerTwo
 import com.example.presentation.utils.StateContainerThree
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -41,7 +41,7 @@ class DetailMovieViewmodel @Inject constructor(
     private var movieNotes = ""
 
     // valore iniziale enum
-    var countryEnum = AppCountry.fromCode(Locale.getDefault().country.lowercase())
+    var countryEnum = AppCountryEnum.fromCode(Locale.getDefault().country.lowercase())
 
 
     fun loadMovieDetailFlow(movieIds: Ids) {
@@ -175,7 +175,7 @@ class DetailMovieViewmodel @Inject constructor(
     }
 
 
-    fun changeRegion(appCountry: AppCountry){
+    fun changeRegion(appCountry: AppCountryEnum){
         countryEnum = appCountry
     }
 
