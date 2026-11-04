@@ -18,5 +18,4 @@ interface DetailShowRepository {
 
     suspend fun checkAndSetWatchedAllShowEpisodes(showIds: Ids)
 
-    suspend fun getShowProviders (showId: Int): IoResponse<List<Provider>>
 }

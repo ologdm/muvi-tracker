@@ -17,7 +17,5 @@ interface DetailMovieRepository {
 
     suspend fun getMovieCast(movieId: Int): IoResponse<CastAndCrew> // contiene List<CastMember> -> personggi film
 
-    suspend fun getMovieProviders(movieId: Int): IoResponse<List<Provider>>
-
 
 }
