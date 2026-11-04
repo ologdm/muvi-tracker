@@ -34,7 +34,6 @@ import kotlin.collections.sortedBy
 import kotlin.coroutines.cancellation.CancellationException
 
 
-
 @Singleton
 class DetailMovieRepositoryImpl @Inject constructor(
     private val traktApi: TraktApi,
@@ -126,8 +125,6 @@ class DetailMovieRepositoryImpl @Inject constructor(
     }
 
 
-
-
     // RELATED MOVIES ------------------------------------------------------------------------------
     override suspend fun getRelatedMovies(movieId: Int): IoResponse<List<MovieBase>> {
         return try {
@@ -159,10 +156,11 @@ class DetailMovieRepositoryImpl @Inject constructor(
     }
 
 
+    // TODO: new 31 ott
     override suspend fun getMovieProviders(movieId: Int): IoResponse<List<Provider>> {
         return try {
             val dto = tmdbApi.getMovieProviders(movieId)
-            IoResponse.Success(getProviderList(dto))
+            IoResponse.Success(getProvidersListOfCurrentCountry(dto))
         } catch (ex: CancellationException) {
             // CancellationException - è l’eccezione usata da Kotlin per cancellare una coroutine.
             throw ex // rilancio eccezione -> cancella la coroutines; se non la gestissi separatamente, rompo il meccanismo
@@ -172,71 +170,119 @@ class DetailMovieRepositoryImpl @Inject constructor(
     }
 
 
-    // FIXME: migliorare
-    private fun getProviderList(response: MovieShowProvidersResponseDto): List<Provider> {
-        //        val region = "IT" // TEST
-//        var responseDto = api.getMovieProviders(293660).results // TEST
-        val region = Locale.getDefault().country
-        val regionProvidersDto = response.results[region] ?: return emptyList()
-
-        // 1. unisci le 4 liste come una mappa
-        // struttura come mappa key -> lista
-        val providersByType = listOf(
-            ProviderTypes.BUY to regionProvidersDto.buy,
-            ProviderTypes.STREAM to regionProvidersDto.flatrate,
-            ProviderTypes.RENT to regionProvidersDto.rent,
-            ProviderTypes.FREE to regionProvidersDto.free,
-            ProviderTypes.ADS to regionProvidersDto.ads,
-        ).filter { pair ->
-            pair.second.isNotEmpty() // emptyList default
+    override suspend fun getMovieAllCountriesProviders(
+        movieId: Int
+    ): IoResponse<Map<String, List<Provider>>> {
+        return try {
+            val dto = tmdbApi.getMovieProviders(movieId)
+            IoResponse.Success(getProvidersListAllCountries(dto))
+        } catch (ex: CancellationException) {
+            // CancellationException - è l’eccezione usata da Kotlin per cancellare una coroutine.
+            throw ex // rilancio eccezione -> cancella la coroutines; se non la gestissi separatamente, rompo il meccanismo
+        } catch (ex: Throwable) {
+            IoResponse.Error(ex)
         }
 
-
-        // 2. da mappa a Pair<key, Obj>
-        // struttura key, elemento singolo
-        val flatProvidersPair = providersByType.flatMap { pair ->
-            val scomposto = pair.second.map { dto ->
-                pair.first to dto // == Pair(pair.first, dto)
-            }
-            scomposto
-        }
-
-        // 3. ragruppa Provider con id identico
-        val groupedProvidersMap =
-            flatProvidersPair.groupBy { pair ->
-                pair.second.providerId
-            }
-
-        // 4. (id -> Pair<Type,ProviderDto>)  => List<Provider>
-        // creo un provider per ogni entries + unisco i types
-        val domainProviders = groupedProvidersMap.map { (id, pairs) ->
-            // 1. ragruppo 'type', poi unisco in stringa
-            val types = pairs.joinToString(
-                separator = ", ",
-                transform = {
-                    it.first
-                })
-
-            val dto = pairs.first().second
-
-            // 2. creo un provider per ogni entry
-            val result = Provider(
-                id = id,
-                name = dto.providerName ?: "",
-                logoPath = dto.logoPath ?: "",
-                displayPriority = dto.displayPriority ?: 99, // vai in fondo
-                serviceType = types,
-                allProvidersLink = regionProvidersDto.link ?: ""
-            )
-            result
-        }.sortedBy {
-            it.displayPriority
-        }
-
-        return domainProviders
     }
-}
 
+
+    //  TODO:GET ALL PROVIDERS GROUP BY COUNTRIES - OK
+    private fun getProvidersListAllCountries(responseDto: MovieShowProvidersResponseDto): Map<String, List<Provider>> {
+
+        val regionProvidersDto = responseDto.results
+
+        val resultMap =
+            mutableMapOf<String, List<Provider>>()
+
+        regionProvidersDto.forEach { (countryCode, regionProvidersDto) ->
+
+            val countryNameTrans = Locale.Builder()
+                .setRegion(countryCode).build().displayCountry
+
+            // 1. sostituisco le key -> dto.key con Domain ProviderTypes
+            val providersTypeMap = mapOf(
+                DomainProviderTypes.BUY to regionProvidersDto.buy,
+                DomainProviderTypes.STREAM to regionProvidersDto.flatrate,
+                DomainProviderTypes.RENT to regionProvidersDto.rent,
+                DomainProviderTypes.FREE to regionProvidersDto.free,
+                DomainProviderTypes.ADS to regionProvidersDto.ads
+            )
+
+            // 2
+            val providersTypeFlatList =
+                providersTypeMap
+                    .flatMap { (type, dtoList) ->
+                        dtoList.map { dto ->
+                            type to dto
+                        }
+                    }
+
+            // 3. group by id - raggruppo tutti i provider con stesso id -> es: Prime (buy, rent)
+            val groupProvidersByIdMap =
+                providersTypeFlatList
+                    .groupBy { (type, dto) ->
+                        dto.providerId
+                    }
+
+            // 4. crea un provider nuovo per ognuno
+            val providers =
+                groupProvidersByIdMap
+                    .map { (id, pairList) ->
+
+                        val types =
+                            pairList.joinToString(
+                                separator = ", ",
+                                transform = { (type, dto) ->
+                                    type
+                                })
+
+                        // note: prendo il first, perché sono tutti uguali
+                        val dto =
+                            pairList.first().second     // FIXME: enhance
+
+                        // 2. creo un provider per ogni entry
+                        val result = Provider(
+                            countryName = countryNameTrans,
+                            id = id,
+                            name = dto.providerName ?: "",
+                            logoPath = dto.logoPath ?: "",
+                            displayPriority = dto.displayPriority ?: 99, // vai in fondo
+                            serviceType = types,
+                            allProvidersLink = regionProvidersDto.link ?: ""
+                        )
+                        result
+                    }
+                    .sortedBy {
+                        it.displayPriority
+                    }
+
+            // 5. aggiungi providers al paese
+            resultMap[countryNameTrans] = providers
+
+        }
+
+        // -> Map <Country, List<Provider>>
+        return resultMap.toSortedMap()
+    }
+
+
+    private fun getProvidersListOfCurrentCountry(
+        responseDto: MovieShowProvidersResponseDto
+    ): List<Provider> {
+
+        val countryNameDeviceDefault =
+            Locale.Builder()
+                .setRegion(Locale.getDefault().country)
+                .build()
+                .displayCountry
+
+        return getProvidersListAllCountries(responseDto)[countryNameDeviceDefault] ?: emptyList()
+
+    }
+
+
+
+}
 
 // FIXME: capire dove spostare
 //object ProviderTypes {
@@ -248,7 +294,7 @@ class DetailMovieRepositoryImpl @Inject constructor(
 //}
 //
 // provvisoria
-object ProviderTypes {
+object DomainProviderTypes {
     var STREAM = "Streaming"
     var BUY = "Buy"
     var RENT = "Rent"
