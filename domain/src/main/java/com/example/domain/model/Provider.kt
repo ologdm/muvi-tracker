@@ -2,6 +2,7 @@ package com.example.domain.model
 
 
 data class Provider(
+    val countryName : String = "", // TODO: viene già tradotto
     val id: Int,
     val name: String,
     val serviceType: String,
@@ -12,7 +13,7 @@ data class Provider(
     private val logoBaseUrl: String = "https://image.tmdb.org/t/p/w500"
 ) {
 
-    val providerMediaName = "The Hateful Eight"
+
 
     val logoUrl: String? // !! Glide gestisce i null
         get() = logoPath

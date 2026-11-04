@@ -7,6 +7,7 @@ import com.example.data.repositories.ExploreRepositoryImpl
 import com.example.data.repositories.PersonRepositoryImpl
 import com.example.data.repositories.PrefsMovieRepositoryImpl
 import com.example.data.repositories.PrefsShowRepositoryImpl
+import com.example.data.repositories.ProvidersRepositoryImpl
 import com.example.data.repositories.SearchRepositoryImpl
 import com.example.data.repositories.SeasonRepositoryImpl
 import com.example.domain.repo.DetailMovieRepository
@@ -16,6 +17,7 @@ import com.example.domain.repo.ExploreRepository
 import com.example.domain.repo.PersonRepository
 import com.example.domain.repo.PrefsMovieRepository
 import com.example.domain.repo.PrefsShowRepository
+import com.example.domain.repo.ProvidersRepository
 import com.example.domain.repo.SearchRepository
 import com.example.domain.repo.SeasonRepository
 import dagger.Module
@@ -85,6 +87,12 @@ class RepoModulesDagger {
     @Provides
     @Singleton
     fun provideSearchRepo(impl: SearchRepositoryImpl): SearchRepository {
+        return impl
+    }
+
+    @Provides
+    @Singleton
+    fun provideProvidersRepo(impl: ProvidersRepositoryImpl): ProvidersRepository {
         return impl
     }
 

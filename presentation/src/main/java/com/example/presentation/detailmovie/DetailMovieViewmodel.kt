@@ -11,6 +11,7 @@ import com.example.domain.model.base.MovieBase
 import com.example.domain.repo.DetailMovieRepository
 import com.example.domain.repo.PrefsMovieRepository
 import com.example.domain.IoResponse
+import com.example.domain.repo.ProvidersRepository
 import com.example.presentation.providers.countries_todo.AppCountryEnum
 import com.example.presentation.utils.ListStateContainerTwo
 import com.example.presentation.utils.StateContainerThree
@@ -28,6 +29,7 @@ import javax.inject.Inject
 class DetailMovieViewmodel @Inject constructor(
     private val detailMovieRepository: DetailMovieRepository,
     private val prefsMovieRepository: PrefsMovieRepository,
+    private val providersRepository: ProvidersRepository
 ) : ViewModel() {
 
     val detailState = MutableLiveData<StateContainerThree<Movie>>()
@@ -160,7 +162,8 @@ class DetailMovieViewmodel @Inject constructor(
         // TODO:  aggiornare
         viewModelScope.launch {
             // devo chiamare la suspended fun
-            val response = detailMovieRepository.getMovieProviders(movieId)
+            val response =
+                providersRepository.getMovieProvidersOfCurrentRegion(movieId)
 
             when (response) {
                 is IoResponse.Success -> {

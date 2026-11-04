@@ -13,6 +13,7 @@ import com.example.domain.repo.DetailShowRepository
 import com.example.domain.repo.PrefsShowRepository
 import com.example.domain.repo.SeasonRepository
 import com.example.domain.IoResponse
+import com.example.domain.repo.ProvidersRepository
 import com.example.presentation.utils.ListStateContainerTwo
 import com.example.presentation.utils.StateContainerThree
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -30,6 +31,7 @@ class DetailShowViewmodel @Inject constructor(
     private val detailShowRepository: DetailShowRepository,
     private val prefsShowRepository: PrefsShowRepository,
     private val seasonRepository: SeasonRepository,
+    private val providersRepository: ProvidersRepository
 ) : ViewModel() {
 
     val showState = MutableLiveData<StateContainerThree<Show>>()
@@ -224,7 +226,7 @@ class DetailShowViewmodel @Inject constructor(
     val providersState = MutableStateFlow<List<Provider>>(emptyList())
     fun loadProviders(showId: Int) {
         viewModelScope.launch {
-            val response = detailShowRepository.getShowProviders(showId)
+            val response = providersRepository.getShowProvidersOfCurrentRegion(showId)
 
             when (response) {
                 is IoResponse.Success -> {
