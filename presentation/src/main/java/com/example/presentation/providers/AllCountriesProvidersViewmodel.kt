@@ -1,10 +1,9 @@
-package com.example.presentation.providers.providers_all_countries
+package com.example.presentation.providers
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.domain.IoResponse
 import com.example.domain.model.Provider
-import com.example.domain.repo.DetailMovieRepository
 import com.example.domain.repo.ProvidersRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -1,5 +1,8 @@
-package com.example.presentation.providers.countries_todo
+package com.example.presentation.providers.todo
 
+
+
+// NOTE: serve per prmettere di scegliere lingua paese e regione da lista esistente
 
 enum class AppCountryEnum(
     val code: String,

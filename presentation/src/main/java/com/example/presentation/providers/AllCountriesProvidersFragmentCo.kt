@@ -1,4 +1,4 @@
-package com.example.presentation.providers.providers_all_countries
+package com.example.presentation.providers
 
 import android.os.Bundle
 import android.view.LayoutInflater

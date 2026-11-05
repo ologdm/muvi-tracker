@@ -11,7 +11,7 @@ import com.example.presentation.episode.EpisodeFragment
 import com.example.presentation.person.xml.PersonBottomSheetFragmentXml
 import com.example.presentation.person.xml.PersonFragmentXml
 import com.example.presentation.person.PersonFragmentCompose
-import com.example.presentation.providers.providers_all_countries.AllCountriesProvidersFragmentCo
+import com.example.presentation.providers.AllCountriesProvidersFragmentCo
 import com.example.presentation.seasons.viewpager.SeasonViewpagerFragment
 import javax.inject.Inject
 

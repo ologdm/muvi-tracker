@@ -61,6 +61,7 @@ import okhttp3.Request
 import com.example.presentation.R
 import com.example.presentation.person.PersonBottomSheetHost
 import com.example.presentation.person.PersonViewmodel
+import java.util.Locale
 
 /** Linee
  *   —        (Shift + Option + -)
@@ -709,7 +710,7 @@ class DetailMovieFragment : Fragment(R.layout.fragment_detail_movie) {
 
 
         // TODO - cambia paese da lista; funzionalità da valutare
-        b.providersCountry.text = viewModel.countryEnum.displayName
+        b.providersCountry.text = Locale.getDefault().displayCountry
 
         b.providersCountry.setOnClickListener {
             // 1. open country list on dialog

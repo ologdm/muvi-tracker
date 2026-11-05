@@ -12,7 +12,7 @@ import com.example.domain.repo.DetailMovieRepository
 import com.example.domain.repo.PrefsMovieRepository
 import com.example.domain.IoResponse
 import com.example.domain.repo.ProvidersRepository
-import com.example.presentation.providers.countries_todo.AppCountryEnum
+import com.example.presentation.providers.todo.AppCountryEnum
 import com.example.presentation.utils.ListStateContainerTwo
 import com.example.presentation.utils.StateContainerThree
 import dagger.hilt.android.lifecycle.HiltViewModel

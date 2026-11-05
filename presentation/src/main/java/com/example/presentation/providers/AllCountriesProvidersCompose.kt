@@ -1,4 +1,4 @@
-package com.example.presentation.providers.providers_all_countries
+package com.example.presentation.providers
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
