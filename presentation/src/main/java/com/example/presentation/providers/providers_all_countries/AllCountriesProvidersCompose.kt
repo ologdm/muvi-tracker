@@ -24,9 +24,7 @@ import com.example.domain.model.Provider
 @Composable
 fun AllCountriesProvidersScreen(
     modifier: Modifier = Modifier,
-    // TODO: tutti providers, devono essere divisi per paese
-    countryList: List<String> = countriesTestList,
-//    allCountryProviders: Map<String, List<Provider>> // TODO: valori reali
+    allCountryProviders: Map<String, List<Provider>> // TODO: valori reali
 ) {
     // box generale
     Box(
@@ -37,13 +35,14 @@ fun AllCountriesProvidersScreen(
     ) {
         LazyColumn(
         ) {
-            items(countryList) {country ->
-                SingleCountryProvidersScreen(country = country)
+            items(allCountryProviders.toList()) { (country, providers) ->
+                SingleCountryProvidersScreen(
+                    country = country,
+                    countryProviders = providers
+                )
             }
         }
-
     }
-
 }
 
 
@@ -51,22 +50,21 @@ fun AllCountriesProvidersScreen(
 @Composable
 fun SingleCountryProvidersScreen(
     modifier: Modifier = Modifier,
-//    providersByCountry: ProvidersByCountry // contiene paese, lista providers
     country: String,
-    providersList: List<String> = providersTestList // TODO test lista provvisoria
+    countryProviders: List<Provider>, // contiene paese, lista providers
 ) {
     // titolo paese
     Text(country)//TODO test non serve
-//    Text(providersByCountry.country) TODO produzione
-    HorizontalDivider(modifier= modifier.padding(vertical = 12.dp))
+    HorizontalDivider(modifier = modifier.padding(vertical = 12.dp))
 
     FlowRow(
-        modifier = modifier.fillMaxWidth().padding(bottom = 20.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(bottom = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        providersList.forEach { providerName ->
-            // TODO: test Single Provider
+        countryProviders.forEach { provider ->
             Box(
                 modifier = Modifier
                     .background(
@@ -77,43 +75,10 @@ fun SingleCountryProvidersScreen(
 
             ) {
                 Text(
-                    text = providerName,
+                    text = provider.name,
                     style = MaterialTheme.typography.bodySmall
                 )
             }
         }
     }
 }
-
-
-private val providersTestList = listOf(
-    "Netflix",
-    "Disney+",
-    "Amazon Prime Video",
-    "HBO Max",
-    "Hulu",
-    "Apple TV+",
-    "Paramount+",
-    "Peacock",
-    "Crunchyroll",
-    "Discovery+"
-)
-
-private val countriesTestList = listOf(
-    "Italy",
-    "United States",
-    "United Kingdom",
-    "France",
-    "Germany",
-    "Spain",
-    "Japan",
-    "South Korea",
-    "Canada",
-    "Australia"
-)
-
-
-data class ProvidersByCountry(
-    val providers: List<Provider>,
-    val country: String
-)

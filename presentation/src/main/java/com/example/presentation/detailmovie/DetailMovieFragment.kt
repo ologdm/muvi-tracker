@@ -181,13 +181,8 @@ class DetailMovieFragment : Fragment(R.layout.fragment_detail_movie) {
 
         // TODO: TEST ALL COUNNTRIES
         b.title.setOnClickListener {
-//            parentFragmentManager
-//                .beginTransaction()
-//                .add(R.id.mainLayoutToDisplayDetail, AllCountriesProvidersFragmentCompose())
-//                .addToBackStack(null)
-//                .commit()
-
-            navigator.startAllCountriesFragmentCompose()
+            // TODO: ids tmdb chiamato correttamente- check su 687163
+            navigator.startAllCountriesFragmentCompose(currentMovieIds)
         }
 
     }
