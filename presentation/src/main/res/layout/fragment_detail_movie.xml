@@ -473,7 +473,6 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="2dp"
                                 android:layout_marginEnd="8dp"
-                                android:text="Country: Italy"
                                 android:textSize="16sp"
                                 android:textStyle="bold"
                                 android:visibility="visible" />
@@ -484,6 +483,7 @@
                                 android:layout_weight="1"/>
 
                             <ImageButton
+                                android:id="@+id/allCountryProvidersImageButton"
                                 android:layout_width="36dp"
                                 android:layout_height="36dp"
                                 android:src="@drawable/external_link_rounded"

@@ -51,7 +51,6 @@ import com.example.presentation.Navigator
 import com.example.presentation.databinding.DialogMyNotesBinding
 import com.example.presentation.databinding.FragmentDetailMovieBinding
 import com.example.presentation.person.adapters.CastAdapter
-import com.example.presentation.providers.countries_todo.CountriesDialogTODO
 import com.example.presentation.utils.statesFlowDetail
 import com.example.presentation.utils.twoStatesFlow
 import com.example.presentation.utils.viewBinding
@@ -178,12 +177,6 @@ class DetailMovieFragment : Fragment(R.layout.fragment_detail_movie) {
 
         b.extendedFloatingLikedButton.setOnClickListener {
             viewModel.toggleLikedMovie(currentMovieIds.trakt)
-        }
-
-        // TODO: TEST ALL COUNNTRIES
-        b.title.setOnClickListener {
-            // TODO: ids tmdb chiamato correttamente- check su 687163
-            navigator.startAllCountriesFragmentCompose(currentMovieIds)
         }
 
     }
@@ -712,12 +705,8 @@ class DetailMovieFragment : Fragment(R.layout.fragment_detail_movie) {
         // TODO - cambia paese da lista; funzionalità da valutare
         b.providersCountry.text = Locale.getDefault().displayCountry
 
-        b.providersCountry.setOnClickListener {
-            // 1. open country list on dialog
-            parentFragmentManager.beginTransaction().show(CountriesDialogTODO())
-            // 2. dialog send new value to detailMovieViewModel
-
-
+        b.allCountryProvidersImageButton.setOnClickListener {
+            navigator.startAllCountriesFragmentCompose(currentMovieIds)
         }
 
     }
